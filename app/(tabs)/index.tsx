@@ -1,31 +1,32 @@
-import { StyleSheet } from 'react-native';
+import PathMap from '@/components/PathMap';
+import SectionHeader from '@/components/SectionHeader';
+import TopHeader from '@/components/TopHeader';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      {/* 
+        TopHeader usually sticky or fixed at top.
+        In this layout, we'll just put it in the SafeAreaView.
+      */}
+      <TopHeader />
+
+      <View style={styles.content}>
+        <SectionHeader />
+        <PathMap />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  content: {
+    flex: 1,
   },
 });
